@@ -1,0 +1,1826 @@
+=== HOST/PATH ===
+cerlab27
+/home/vsparekh/unsupervised_keypoint_detector
+Fri Sep 18 03:40:48 PM EDT 2026
+
+=== GIT ===
+39f1a20 dinov3 outputs
+301a6a6 outputs for azimuth ablation
+25407df added outputs; evaluation images
+358e6db added tages to gate_s3.py
+6609d3e gate_s3: per-run output tags (reinstated, without vis_sphere)
+db31436 after full, no_film and no_masking ablations
+1a81cb5 added output files
+307c1fb first commit post full run from lab_pc
+?? kp_report.txt
+
+=== RUNS (dirs + sizes) ===
+total 36
+drwxr-xr-x 9 vsparekh cerlab 4096 Jul 15 18:10 .
+drwxr-xr-x 6 vsparekh cerlab 4096 Jul 12 13:06 ..
+drwxr-xr-x 3 vsparekh cerlab 4096 Jul 14 23:59 azimuth
+drwxr-xr-x 3 vsparekh cerlab 4096 Jul 14 19:54 cross_exchange
+drwxr-xr-x 3 vsparekh cerlab 4096 Jul 13 02:14 cross_none
+drwxr-xr-x 3 vsparekh cerlab 4096 Jul 15 18:25 dinov3
+drwxr-xr-x 3 vsparekh cerlab 4096 Jul 12 13:06 full
+drwxr-xr-x 3 vsparekh cerlab 4096 Jul 12 14:24 no_film
+drwxr-xr-x 3 vsparekh cerlab 4096 Jul 12 21:23 no_masking
+39M	outputs/runs/azimuth
+39M	outputs/runs/cross_exchange
+39M	outputs/runs/cross_none
+39M	outputs/runs/dinov3
+39M	outputs/runs/full
+37M	outputs/runs/no_film
+39M	outputs/runs/no_masking
+
+=== CHECKPOINTS ===
+2026-07-12+13:06:27.9787524650   28785675 outputs/runs/full/ckpt_last.pth
+2026-07-12+17:32:18.8305894480   26412427 outputs/runs/no_film/ckpt_last.pth
+2026-07-13+00:34:00.5939593170   28785675 outputs/runs/no_masking/ckpt_last.pth
+2026-07-13+19:01:34.5894689490   28786251 outputs/runs/cross_none/ckpt_last.pth
+2026-07-14+23:24:21.9618228990   28785675 outputs/runs/cross_exchange/ckpt_last.pth
+2026-07-15+03:07:41.1196430880   28773387 outputs/runs/azimuth/ckpt_last.pth
+2026-07-15+21:43:05.0673618080   28785739 outputs/runs/dinov3/ckpt_last.pth
+
+=== ALL RESULT JSON (paper + diagnostics) ===
+----- outputs/diagnostics/gate_s3_azimuth.json (2026-07-15 03:10)
+{
+ "status": {
+  "a_pck": {
+   "ok": true,
+   "intra": 87.92341678939617,
+   "cross": 78.62232779097387
+  },
+  "d_confusion": {
+   "ok": true
+  },
+  "b_regressor": {
+   "ok": true,
+   "test_pck10": 83.94886363636364
+  },
+  "c_discovery": {
+   "ok": true,
+   "num_pairs": 30,
+   "mean_err_feat": 3.4900265726962205,
+   "median_err_feat": 2.4431657791137695,
+   "repeat_rate": 0.20506329113924052,
+   "n_detections_checked": 395
+  }
+ },
+ "gate_pass": true
+}
+----- outputs/diagnostics/gate_s3_cross_none.json (2026-07-13 19:32)
+{
+ "status": {
+  "a_pck": {
+   "ok": true,
+   "intra": 88.80706921944035,
+   "cross": 76.95961995249407
+  },
+  "d_confusion": {
+   "ok": true
+  },
+  "b_regressor": {
+   "ok": true,
+   "test_pck10": 81.64231601731602
+  },
+  "c_discovery": {
+   "ok": true,
+   "num_pairs": 30,
+   "mean_err_feat": 4.186777566870053,
+   "median_err_feat": 2.4894769191741943,
+   "repeat_rate": 0.2582278481012658,
+   "n_detections_checked": 395
+  }
+ },
+ "gate_pass": true
+}
+----- outputs/diagnostics/gate_s3_dinov3.json (2026-07-15 21:45)
+{
+ "status": {
+  "a_pck": {
+   "ok": false
+  },
+  "d_confusion": {
+   "ok": false
+  },
+  "b_regressor": {
+   "ok": false
+  },
+  "c_discovery": {
+   "ok": false
+  }
+ },
+ "gate_pass": false
+}
+----- outputs/diagnostics/gate_s3.json (2026-07-12 17:47)
+{
+ "status": {
+  "a_pck": {
+   "ok": true,
+   "intra": 88.43888070692194,
+   "cross": 78.02850356294537
+  },
+  "d_confusion": {
+   "ok": true
+  },
+  "b_regressor": {
+   "ok": true,
+   "test_pck10": 83.84063852813853
+  },
+  "c_discovery": {
+   "ok": true,
+   "num_pairs": 30,
+   "mean_err_feat": 3.3339045013574995,
+   "median_err_feat": 2.152738332748413,
+   "repeat_rate": 0.22077922077922077,
+   "n_detections_checked": 385
+  }
+ },
+ "gate_pass": true
+}
+----- outputs/paper/bench_spair_all.json (2026-07-15 03:18)
+{
+ "bench": "spair_car",
+ "subset": "all",
+ "num_pairs": 564,
+ "num_kps": 3592,
+ "pck@0.1": 53.702672605790646,
+ "pck@0.05": 33.74164810690423
+}
+----- outputs/paper/landmark_discovery_azimuth.json (2026-07-15 03:10)
+{
+ "k": 16,
+ "num_pairs": 30,
+ "mean_err_feat": 3.4900265726962205,
+ "median_err_feat": 2.4431657791137695,
+ "repeat_rate": 0.20506329113924052,
+ "n_detections_checked": 395
+}
+----- outputs/paper/landmark_discovery_cross_none.json (2026-07-13 19:32)
+{
+ "k": 16,
+ "num_pairs": 30,
+ "mean_err_feat": 4.186777566870053,
+ "median_err_feat": 2.4894769191741943,
+ "repeat_rate": 0.2582278481012658,
+ "n_detections_checked": 395
+}
+----- outputs/paper/landmark_discovery.json (2026-07-12 17:47)
+{
+ "k": 16,
+ "num_pairs": 30,
+ "mean_err_feat": 3.3339045013574995,
+ "median_err_feat": 2.152738332748413,
+ "repeat_rate": 0.22077922077922077,
+ "n_detections_checked": 385
+}
+----- outputs/paper/model_pck_azimuth.json (2026-07-15 03:08)
+{
+ "intra": {
+  "num_pairs": 591,
+  "num_kps": 1358,
+  "pck@10_feat64": 87.92341678939617,
+  "pck@5_feat64": 83.28424153166422,
+  "median_err_feat64": 1.5027064681053162
+ },
+ "cross": {
+  "num_pairs": 400,
+  "num_kps": 842,
+  "pck@10_feat64": 78.62232779097387,
+  "pck@5_feat64": 68.76484560570071,
+  "median_err_feat64": 2.5493043661117554
+ }
+}
+----- outputs/paper/model_pck_cross_exchange.json (2026-07-14 23:27)
+{
+ "intra": {
+  "num_pairs": 591,
+  "num_kps": 1358,
+  "pck@10_feat64": 87.48159057437408,
+  "pck@5_feat64": 82.17967599410898,
+  "median_err_feat64": 1.7090365290641785
+ },
+ "cross": {
+  "num_pairs": 400,
+  "num_kps": 842,
+  "pck@10_feat64": 76.12826603325415,
+  "pck@5_feat64": 62.70783847980997,
+  "median_err_feat64": 3.4392348527908325
+ }
+}
+----- outputs/paper/model_pck_cross_none.json (2026-07-13 19:05)
+{
+ "intra": {
+  "num_pairs": 591,
+  "num_kps": 1358,
+  "pck@10_feat64": 88.80706921944035,
+  "pck@5_feat64": 84.02061855670104,
+  "median_err_feat64": 1.5122696161270142
+ },
+ "cross": {
+  "num_pairs": 400,
+  "num_kps": 842,
+  "pck@10_feat64": 76.95961995249407,
+  "pck@5_feat64": 67.93349168646081,
+  "median_err_feat64": 2.6188955307006836
+ }
+}
+----- outputs/paper/model_pck.json (2026-07-13 00:36)
+{
+ "intra": {
+  "num_pairs": 591,
+  "num_kps": 1358,
+  "pck@10_feat64": 29.455081001472756,
+  "pck@5_feat64": 15.169366715758468,
+  "median_err_feat64": 16.88091278076172
+ },
+ "cross": {
+  "num_pairs": 400,
+  "num_kps": 842,
+  "pck@10_feat64": 19.47743467933492,
+  "pck@5_feat64": 7.719714964370546,
+  "median_err_feat64": 19.76061248779297
+ }
+}
+----- outputs/paper/regressor_pck_azimuth.json (2026-07-15 03:09)
+{
+ "train": {
+  "pck@10_feat64": 86.88503837328902,
+  "pck@5_feat64": 65.87071762006488,
+  "median_err_feat64": 3.7016990184783936,
+  "n_kps": 63195
+ },
+ "test": {
+  "pck@10_feat64": 83.94886363636364,
+  "pck@5_feat64": 58.90827922077923,
+  "median_err_feat64": 4.223117828369141,
+  "n_kps": 14784
+ }
+}
+----- outputs/paper/regressor_pck_cross_none.json (2026-07-13 19:30)
+{
+ "train": {
+  "pck@10_feat64": 85.39124930769839,
+  "pck@5_feat64": 60.50795157844766,
+  "median_err_feat64": 4.091570854187012,
+  "n_kps": 63195
+ },
+ "test": {
+  "pck@10_feat64": 81.64231601731602,
+  "pck@5_feat64": 54.193722943722946,
+  "median_err_feat64": 4.630795478820801,
+  "n_kps": 14784
+ }
+}
+----- outputs/paper/regressor_pck.json (2026-07-12 17:45)
+{
+ "train": {
+  "pck@10_feat64": 86.9878946119155,
+  "pck@5_feat64": 63.36577260859245,
+  "median_err_feat64": 3.929126739501953,
+  "n_kps": 63195
+ },
+ "test": {
+  "pck@10_feat64": 83.84063852813853,
+  "pck@5_feat64": 58.23863636363637,
+  "median_err_feat64": 4.288038730621338,
+  "n_kps": 14784
+ }
+}
+----- outputs/paper/symmetry_confusion_dinov2_vitb14_reg.json (2026-07-15 18:10)
+{
+ "backbone": "dinov2_vitb14_reg",
+ "pck": {
+  "intra": {
+   "num_pairs": 591,
+   "num_kps": 1358,
+   "pck@10_feat64": 79.30780559646539,
+   "pck@5_feat64": 73.6377025036819,
+   "median_err_feat64": 1.5420136451721191
+  },
+  "cross": {
+   "num_pairs": 400,
+   "num_kps": 842,
+   "pck@10_feat64": 67.6959619952494,
+   "pck@5_feat64": 58.432304038004744,
+   "median_err_feat64": 3.600982427597046
+  }
+ },
+ "confusion_vs_azimuth": {
+  "0-30": {
+   "n": 233,
+   "confusion_rate": 0.10300429184549356
+  },
+  "30-60": {
+   "n": 93,
+   "confusion_rate": 0.46236559139784944
+  },
+  "60-90": {
+   "n": 84,
+   "confusion_rate": 0.7619047619047619
+  },
+  "90-120": {
+   "n": 22,
+   "confusion_rate": 0.9090909090909091
+  },
+  "120-180": {
+   "n": 18,
+   "confusion_rate": 0.4444444444444444
+  }
+ },
+ "confusion_by_group": {
+  "wheels": null,
+  "lights": 0.3146067415730337,
+  "mirrors": null
+ },
+ "ran_ok": true,
+ "confusion_grows_with_separation": true,
+ "no_confusion_flag": false,
+ "gate_pass": true
+}
+----- outputs/paper/symmetry_confusion_model_azimuth.json (2026-07-15 03:08)
+{
+ "confusion_vs_azimuth": {
+  "0-30": {
+   "n": 233,
+   "confusion_rate": 0.0
+  },
+  "30-60": {
+   "n": 93,
+   "confusion_rate": 0.010752688172043012
+  },
+  "60-90": {
+   "n": 84,
+   "confusion_rate": 0.011904761904761904
+  },
+  "90-120": {
+   "n": 22,
+   "confusion_rate": 0.22727272727272727
+  },
+  "120-180": {
+   "n": 18,
+   "confusion_rate": 0.6111111111111112
+  }
+ },
+ "confusion_by_group": {
+  "wheels": null,
+  "lights": 0.033707865168539325,
+  "mirrors": null
+ }
+}
+----- outputs/paper/symmetry_confusion_model_cross_exchange.json (2026-07-14 23:27)
+{
+ "confusion_vs_azimuth": {
+  "0-30": {
+   "n": 233,
+   "confusion_rate": 0.02575107296137339
+  },
+  "30-60": {
+   "n": 93,
+   "confusion_rate": 0.06451612903225806
+  },
+  "60-90": {
+   "n": 84,
+   "confusion_rate": 0.07142857142857142
+  },
+  "90-120": {
+   "n": 22,
+   "confusion_rate": 0.5909090909090909
+  },
+  "120-180": {
+   "n": 18,
+   "confusion_rate": 0.6111111111111112
+  }
+ },
+ "confusion_by_group": {
+  "wheels": null,
+  "lights": 0.033707865168539325,
+  "mirrors": null
+ }
+}
+----- outputs/paper/symmetry_confusion_model_cross_none.json (2026-07-13 19:05)
+{
+ "confusion_vs_azimuth": {
+  "0-30": {
+   "n": 233,
+   "confusion_rate": 0.004291845493562232
+  },
+  "30-60": {
+   "n": 93,
+   "confusion_rate": 0.010752688172043012
+  },
+  "60-90": {
+   "n": 84,
+   "confusion_rate": 0.011904761904761904
+  },
+  "90-120": {
+   "n": 22,
+   "confusion_rate": 0.18181818181818182
+  },
+  "120-180": {
+   "n": 18,
+   "confusion_rate": 0.5555555555555556
+  }
+ },
+ "confusion_by_group": {
+  "wheels": null,
+  "lights": 0.033707865168539325,
+  "mirrors": null
+ }
+}
+----- outputs/paper/symmetry_confusion_model_dinov3.json (2026-07-15 21:45)
+
+----- outputs/paper/symmetry_confusion_model.json (2026-07-13 00:36)
+{
+ "confusion_vs_azimuth": {
+  "0-30": {
+   "n": 233,
+   "confusion_rate": 0.33047210300429186
+  },
+  "30-60": {
+   "n": 93,
+   "confusion_rate": 0.5161290322580645
+  },
+  "60-90": {
+   "n": 84,
+   "confusion_rate": 0.5357142857142857
+  },
+  "90-120": {
+   "n": 22,
+   "confusion_rate": 0.6818181818181818
+  },
+  "120-180": {
+   "n": 18,
+   "confusion_rate": 0.5
+  }
+ },
+ "confusion_by_group": {
+  "wheels": null,
+  "lights": 0.449438202247191,
+  "mirrors": null
+ }
+}
+
+=== ALL RESULT MD TABLES ===
+----- outputs/paper/baseline_pck_dinov2_vitb14_reg.md
+| backbone | intra PCK@10 | cross PCK@10 | intra n | cross n |
+|---|---|---|---|---|
+| frozen dinov2_vitb14_reg (zero-shot NN) | 79.3 | 67.7 | 1358 | 842 |
+
+----- outputs/paper/model_pck_azimuth.md
+| method | intra PCK@10 | cross PCK@10 |
+|---|---|---|
+| ours (azimuth) | 87.9 | 78.6 |
+
+----- outputs/paper/model_pck_cross_exchange.md
+| method | intra PCK@10 | cross PCK@10 |
+|---|---|---|
+| ours (cross_exchange) | 87.5 | 76.1 |
+
+----- outputs/paper/model_pck_cross_none.md
+| method | intra PCK@10 | cross PCK@10 |
+|---|---|---|
+| ours (cross_none) | 88.8 | 77.0 |
+
+----- outputs/paper/model_pck.md
+| method | intra PCK@10 | cross PCK@10 |
+|---|---|---|
+| ours (smoke ckpt) | 29.5 | 19.5 |
+
+
+=== TRAIN LOGS: first+last lines per run ===
+----- outputs/runs/azimuth/log.jsonl  (2430 lines, 2026-07-15 03:07)
+{"step": 25, "lr": 1.25e-05, "sec_per_step": 1.4968903255462647, "loss_corr": 4.12113, "loss_orient": 0.89809, "loss_sphere": 5.26239, "loss_cross": 0.03669, "loss_total": 7.65959}
+{"step": 50, "lr": 2.5e-05, "sec_per_step": 0.1851287841796875, "loss_corr": 3.78958, "loss_orient": 0.81353, "loss_sphere": 4.71082, "loss_cross": 0.05908, "loss_total": 6.97329}
+  ....
+{"step": 59975, "lr": 4.312383155569144e-11, "sec_per_step": 0.17906057357788085, "loss_corr": 1.124, "loss_orient": 0.01685, "loss_sphere": 1.77433, "loss_cross": 0.17879, "loss_total": 2.07271}
+{"step": 60000, "lr": 0.0, "sec_per_step": 0.1794963264465332, "loss_corr": 1.11911, "loss_orient": 0.02084, "loss_sphere": 1.76623, "loss_cross": 0.18988, "loss_total": 2.07053}
+{"step": 60000, "val": {"desc_pck10": 96.60339116031732, "desc_med_err": 1.7080906629562378, "rot_err_deg_median": 91.72774505615234, "rot_spearman": 0.9569360322708056, "n_pairs_rot": 925}}
+
+----- outputs/runs/cross_exchange/log.jsonl  (2430 lines, 2026-07-14 23:24)
+{"step": 25, "lr": 1.25e-05, "sec_per_step": 1.7306906414031982, "loss_corr": 4.51876, "loss_orient": 1.16149, "loss_sphere": 5.32428, "loss_cross": 0.0, "loss_total": 8.34239}
+{"step": 50, "lr": 2.5e-05, "sec_per_step": 0.1964784049987793, "loss_corr": 4.40455, "loss_orient": 0.8606, "loss_sphere": 4.87347, "loss_cross": 0.0, "loss_total": 7.70189}
+  ....
+{"step": 59975, "lr": 4.312383155569144e-11, "sec_per_step": 0.20071157455444336, "loss_corr": 1.33481, "loss_orient": 0.02492, "loss_sphere": 1.73225, "loss_cross": 0.0, "loss_total": 2.22585}
+{"step": 60000, "lr": 0.0, "sec_per_step": 0.20111154556274413, "loss_corr": 1.33495, "loss_orient": 0.02431, "loss_sphere": 1.73831, "loss_cross": 0.0, "loss_total": 2.22842}
+{"step": 60000, "val": {"desc_pck10": 95.37311481126318, "desc_med_err": 1.84547758102417, "rot_err_deg_median": 1.9711966514587402, "rot_spearman": 0.9844284266314506, "n_pairs_rot": 925}}
+
+----- outputs/runs/cross_none/log.jsonl  (2449 lines, 2026-07-13 19:01)
+{"step": 25, "lr": 1.25e-05, "sec_per_step": 1.640320234298706, "loss_corr": 4.20599, "loss_orient": 1.15956, "loss_sphere": 5.31923, "loss_cross": 0.0, "loss_total": 8.02517}
+{"step": 50, "lr": 2.5e-05, "sec_per_step": 0.17059813499450682, "loss_corr": 3.95022, "loss_orient": 0.85714, "loss_sphere": 4.82832, "loss_cross": 0.0, "loss_total": 7.22151}
+  ....
+{"step": 59975, "lr": 4.312383155569144e-11, "sec_per_step": 0.17396166801452637, "loss_corr": 1.10294, "loss_orient": 0.02336, "loss_sphere": 1.76256, "loss_cross": 0.0, "loss_total": 2.00758}
+{"step": 60000, "lr": 0.0, "sec_per_step": 0.17395824432373047, "loss_corr": 1.10567, "loss_orient": 0.02463, "loss_sphere": 1.76023, "loss_cross": 0.0, "loss_total": 2.01042}
+{"step": 60000, "val": {"desc_pck10": 96.59521837677622, "desc_med_err": 1.6863818168640137, "rot_err_deg_median": 1.993705153465271, "rot_spearman": 0.9831871741590964, "n_pairs_rot": 925}}
+
+----- outputs/runs/dinov3/log.jsonl  (2430 lines, 2026-07-15 21:43)
+{"step": 25, "lr": 1.25e-05, "sec_per_step": 3.4849508476257323, "loss_corr": 4.30505, "loss_orient": 1.11423, "loss_sphere": 5.31906, "loss_cross": 0.02858, "loss_total": 8.08596}
+{"step": 50, "lr": 2.5e-05, "sec_per_step": 1.4343776321411132, "loss_corr": 3.99096, "loss_orient": 0.81923, "loss_sphere": 4.92741, "loss_cross": 0.0345, "loss_total": 7.28252}
+  ....
+{"step": 59975, "lr": 4.312383155569144e-11, "sec_per_step": 0.1592228126525879, "loss_corr": 1.07348, "loss_orient": 0.02491, "loss_sphere": 1.73379, "loss_cross": 0.20131, "loss_total": 2.01562}
+{"step": 60000, "lr": 0.0, "sec_per_step": 0.16067508697509766, "loss_corr": 1.07415, "loss_orient": 0.02368, "loss_sphere": 1.74483, "loss_cross": 0.16487, "loss_total": 2.01147}
+{"step": 60000, "val": {"desc_pck10": 96.66495946299364, "desc_med_err": 1.6549241542816162, "rot_err_deg_median": 2.0663962364196777, "rot_spearman": 0.9746488594004794, "n_pairs_rot": 925}}
+
+----- outputs/runs/full/log.jsonl  (2430 lines, 2026-07-12 13:06)
+{"step": 25, "lr": 1.25e-05, "sec_per_step": 3.351940603256226, "loss_corr": 4.20607, "loss_orient": 1.15919, "loss_sphere": 5.31877, "loss_cross": 0.03881, "loss_total": 8.03434}
+{"step": 50, "lr": 2.5e-05, "sec_per_step": 0.19751670837402344, "loss_corr": 3.94971, "loss_orient": 0.85706, "loss_sphere": 4.83229, "loss_cross": 0.02313, "loss_total": 7.2287}
+  ....
+{"step": 59975, "lr": 4.312383155569144e-11, "sec_per_step": 0.17902721405029298, "loss_corr": 1.09187, "loss_orient": 0.02489, "loss_sphere": 1.74534, "loss_cross": 0.22135, "loss_total": 2.04477}
+{"step": 60000, "lr": 0.0, "sec_per_step": 0.1797969913482666, "loss_corr": 1.08793, "loss_orient": 0.02461, "loss_sphere": 1.74871, "loss_cross": 0.1648, "loss_total": 2.02809}
+{"step": 60000, "val": {"desc_pck10": 96.63226832882921, "desc_med_err": 1.6980996131896973, "rot_err_deg_median": 1.9164255857467651, "rot_spearman": 0.9815946635817047, "n_pairs_rot": 925}}
+
+----- outputs/runs/no_film/log.jsonl  (2430 lines, 2026-07-12 17:32)
+{"step": 25, "lr": 1.25e-05, "sec_per_step": 2.0007238292694094, "loss_corr": 4.06812, "loss_orient": 1.14819, "loss_sphere": 5.70744, "loss_cross": 0.29094, "loss_total": 8.14277}
+{"step": 50, "lr": 2.5e-05, "sec_per_step": 0.18137140274047853, "loss_corr": 3.90524, "loss_orient": 0.87045, "loss_sphere": 5.37296, "loss_cross": 0.03058, "loss_total": 7.46982}
+  ....
+{"step": 59975, "lr": 4.312383155569144e-11, "sec_per_step": 0.17816290855407715, "loss_corr": 1.0995, "loss_orient": 0.03616, "loss_sphere": 1.75311, "loss_cross": 0.17601, "loss_total": 2.05622}
+{"step": 60000, "lr": 0.0, "sec_per_step": 0.1788037109375, "loss_corr": 1.11705, "loss_orient": 0.02483, "loss_sphere": 1.76761, "loss_cross": 0.1641, "loss_total": 2.0667}
+{"step": 60000, "val": {"desc_pck10": 96.79790340859559, "desc_med_err": 1.7002151012420654, "rot_err_deg_median": 1.988397240638733, "rot_spearman": 0.9831633962853225, "n_pairs_rot": 925}}
+
+----- outputs/runs/no_masking/log.jsonl  (2430 lines, 2026-07-13 00:33)
+{"step": 25, "lr": 1.25e-05, "sec_per_step": 1.672554054260254, "loss_corr": 4.73505, "loss_orient": 1.15663, "loss_sphere": 4.98237, "loss_cross": 0.03597, "loss_total": 8.39186}
+{"step": 50, "lr": 2.5e-05, "sec_per_step": 0.1851918125152588, "loss_corr": 4.62469, "loss_orient": 0.84565, "loss_sphere": 4.86274, "loss_cross": 0.00971, "loss_total": 7.90414}
+  ....
+{"step": 59975, "lr": 4.312383155569144e-11, "sec_per_step": 0.17768324851989747, "loss_corr": 1.52095, "loss_orient": 0.02255, "loss_sphere": 1.64177, "loss_cross": 0.09223, "loss_total": 2.38744}
+{"step": 60000, "lr": 0.0, "sec_per_step": 0.17783876419067382, "loss_corr": 1.54611, "loss_orient": 0.02056, "loss_sphere": 1.65818, "loss_cross": 0.09132, "loss_total": 2.41859}
+{"step": 60000, "val": {"desc_pck10": 8.640811611890856, "desc_med_err": 23.74805450439453, "rot_err_deg_median": 1.8652961254119873, "rot_spearman": 0.9796285877263162, "n_pairs_rot": 925}}
+
+
+=== CONFIGS ACTUALLY USED PER RUN ===
+----- outputs/runs/azimuth/config_used.yaml
+backbone:
+  cache_dir: outputs/cache
+  dim: 768
+  dinov3_weights: null
+  name: dinov2_vitb14_reg
+  patch: 14
+data:
+  depth_scale: 0.001
+  grid_res: 64
+  image_root: /home/vsparekh/3DRealCars-English
+  input_res: 518
+  labels_root: /home/vsparekh/3DRealCars-Labels
+  max_frames_per_car: null
+  max_pairs_per_car: 200
+  motion_quality_thresh: 0.5
+  num_workers: 24
+  occlusion_thresh: 0.05
+  split_file: configs/split.json
+  test_cars: lab_test
+  theta_max: 80.0
+  theta_min: 30.0
+  train_cars: lab_train
+loss:
+  corr_normalize: true
+  corr_pow: 0.5
+  corr_temp: 20.0
+  cross_instance: pseudo
+  pseudo_sim_thresh: 0.7
+  sphere_temp: 10.0
+  visibility_masking: true
+  w_corr: 1.0
+  w_cross: 0.25
+  w_orient: 1.0
+  w_sphere: 0.5
+model:
+  descriptor_dim: 64
+  descriptor_res: 64
+  film: true
+  hidden_dim: 256
+  num_blocks: 2
+  num_heads: 8
+  orientation: azimuth
+train:
+  amp: true
+  batch_size: 16
+  ckpt_every: 500
+  eval_every: 2000
+  log_every: 25
+  lr: 0.0001
+  out_dir: outputs/runs/azimuth
+  seed: 0
+  total_steps: 60000
+  vis_every: 500
+  warmup_steps: 200
+  weight_decay: 0.01
+
+----- outputs/runs/cross_exchange/config_used.yaml
+backbone:
+  cache_dir: outputs/cache
+  dim: 768
+  dinov3_weights: null
+  name: dinov2_vitb14_reg
+  patch: 14
+data:
+  depth_scale: 0.001
+  grid_res: 64
+  image_root: /home/vsparekh/3DRealCars-English
+  input_res: 518
+  labels_root: /home/vsparekh/3DRealCars-Labels
+  max_frames_per_car: null
+  max_pairs_per_car: 200
+  motion_quality_thresh: 0.5
+  num_workers: 24
+  occlusion_thresh: 0.05
+  split_file: configs/split.json
+  test_cars: lab_test
+  theta_max: 80.0
+  theta_min: 30.0
+  train_cars: lab_train
+loss:
+  corr_normalize: true
+  corr_pow: 0.5
+  corr_temp: 20.0
+  cross_instance: exchange
+  pseudo_sim_thresh: 0.7
+  sphere_temp: 10.0
+  visibility_masking: true
+  w_corr: 1.0
+  w_cross: 0.25
+  w_orient: 1.0
+  w_sphere: 0.5
+model:
+  descriptor_dim: 64
+  descriptor_res: 64
+  film: true
+  hidden_dim: 256
+  num_blocks: 2
+  num_heads: 8
+  orientation: 6d
+train:
+  amp: true
+  batch_size: 16
+  ckpt_every: 500
+  eval_every: 2000
+  log_every: 25
+  lr: 0.0001
+  out_dir: outputs/runs/cross_exchange
+  seed: 0
+  total_steps: 60000
+  vis_every: 500
+  warmup_steps: 200
+  weight_decay: 0.01
+
+----- outputs/runs/cross_none/config_used.yaml
+backbone:
+  cache_dir: outputs/cache
+  dim: 768
+  dinov3_weights: null
+  name: dinov2_vitb14_reg
+  patch: 14
+data:
+  depth_scale: 0.001
+  grid_res: 64
+  image_root: /home/vsparekh/3DRealCars-English
+  input_res: 518
+  labels_root: /home/vsparekh/3DRealCars-Labels
+  max_frames_per_car: null
+  max_pairs_per_car: 200
+  motion_quality_thresh: 0.5
+  num_workers: 24
+  occlusion_thresh: 0.05
+  split_file: configs/split.json
+  test_cars: lab_test
+  theta_max: 80.0
+  theta_min: 30.0
+  train_cars: lab_train
+loss:
+  corr_normalize: true
+  corr_pow: 0.5
+  corr_temp: 20.0
+  cross_instance: none
+  pseudo_sim_thresh: 0.7
+  sphere_temp: 10.0
+  visibility_masking: true
+  w_corr: 1.0
+  w_cross: 0.25
+  w_orient: 1.0
+  w_sphere: 0.5
+model:
+  descriptor_dim: 64
+  descriptor_res: 64
+  film: true
+  hidden_dim: 256
+  num_blocks: 2
+  num_heads: 8
+  orientation: 6d
+train:
+  amp: true
+  batch_size: 16
+  ckpt_every: 500
+  eval_every: 2000
+  log_every: 25
+  lr: 0.0001
+  out_dir: outputs/runs/cross_none
+  seed: 0
+  total_steps: 60000
+  vis_every: 500
+  warmup_steps: 200
+  weight_decay: 0.01
+
+----- outputs/runs/dinov3/config_used.yaml
+backbone:
+  cache_dir: outputs/cache
+  dim: 768
+  dinov3_weights: data/downloads/dinov3_vitb16_pretrain_lvd1689m-73cec8be.pth
+  name: dinov3_vitb16
+  patch: 14
+data:
+  depth_scale: 0.001
+  grid_res: 64
+  image_root: /home/vsparekh/3DRealCars-English
+  input_res: 512
+  labels_root: /home/vsparekh/3DRealCars-Labels
+  max_frames_per_car: null
+  max_pairs_per_car: 200
+  motion_quality_thresh: 0.5
+  num_workers: 24
+  occlusion_thresh: 0.05
+  split_file: configs/split.json
+  test_cars: lab_test
+  theta_max: 80.0
+  theta_min: 30.0
+  train_cars: lab_train
+loss:
+  corr_normalize: true
+  corr_pow: 0.5
+  corr_temp: 20.0
+  cross_instance: pseudo
+  pseudo_sim_thresh: 0.7
+  sphere_temp: 10.0
+  visibility_masking: true
+  w_corr: 1.0
+  w_cross: 0.25
+  w_orient: 1.0
+  w_sphere: 0.5
+model:
+  descriptor_dim: 64
+  descriptor_res: 64
+  film: true
+  hidden_dim: 256
+  num_blocks: 2
+  num_heads: 8
+  orientation: 6d
+train:
+  amp: true
+  batch_size: 16
+  ckpt_every: 500
+  eval_every: 2000
+  log_every: 25
+  lr: 0.0001
+  out_dir: outputs/runs/dinov3
+  seed: 0
+  total_steps: 60000
+  vis_every: 500
+  warmup_steps: 200
+  weight_decay: 0.01
+
+----- outputs/runs/full/config_used.yaml
+backbone:
+  cache_dir: outputs/cache
+  dim: 768
+  dinov3_weights: null
+  name: dinov2_vitb14_reg
+  patch: 14
+data:
+  depth_scale: 0.001
+  grid_res: 64
+  image_root: /home/vsparekh/3DRealCars-English
+  input_res: 518
+  labels_root: /home/vsparekh/3DRealCars-Labels
+  max_frames_per_car: null
+  max_pairs_per_car: 200
+  motion_quality_thresh: 0.5
+  num_workers: 24
+  occlusion_thresh: 0.05
+  split_file: configs/split.json
+  test_cars: lab_test
+  theta_max: 80.0
+  theta_min: 30.0
+  train_cars: lab_train
+loss:
+  corr_normalize: true
+  corr_pow: 0.5
+  corr_temp: 20.0
+  cross_instance: pseudo
+  pseudo_sim_thresh: 0.7
+  sphere_temp: 10.0
+  visibility_masking: true
+  w_corr: 1.0
+  w_cross: 0.25
+  w_orient: 1.0
+  w_sphere: 0.5
+model:
+  descriptor_dim: 64
+  descriptor_res: 64
+  film: true
+  hidden_dim: 256
+  num_blocks: 2
+  num_heads: 8
+  orientation: 6d
+train:
+  amp: true
+  batch_size: 16
+  ckpt_every: 500
+  eval_every: 2000
+  log_every: 25
+  lr: 0.0001
+  out_dir: outputs/runs/full
+  seed: 0
+  total_steps: 60000
+  vis_every: 500
+  warmup_steps: 200
+  weight_decay: 0.01
+
+----- outputs/runs/no_film/config_used.yaml
+backbone:
+  cache_dir: outputs/cache
+  dim: 768
+  dinov3_weights: null
+  name: dinov2_vitb14_reg
+  patch: 14
+data:
+  depth_scale: 0.001
+  grid_res: 64
+  image_root: /home/vsparekh/3DRealCars-English
+  input_res: 518
+  labels_root: /home/vsparekh/3DRealCars-Labels
+  max_frames_per_car: null
+  max_pairs_per_car: 200
+  motion_quality_thresh: 0.5
+  num_workers: 24
+  occlusion_thresh: 0.05
+  split_file: configs/split.json
+  test_cars: lab_test
+  theta_max: 80.0
+  theta_min: 30.0
+  train_cars: lab_train
+loss:
+  corr_normalize: true
+  corr_pow: 0.5
+  corr_temp: 20.0
+  cross_instance: pseudo
+  pseudo_sim_thresh: 0.7
+  sphere_temp: 10.0
+  visibility_masking: true
+  w_corr: 1.0
+  w_cross: 0.25
+  w_orient: 1.0
+  w_sphere: 0.5
+model:
+  descriptor_dim: 64
+  descriptor_res: 64
+  film: false
+  hidden_dim: 256
+  num_blocks: 2
+  num_heads: 8
+  orientation: 6d
+train:
+  amp: true
+  batch_size: 16
+  ckpt_every: 500
+  eval_every: 2000
+  log_every: 25
+  lr: 0.0001
+  out_dir: outputs/runs/no_film
+  seed: 0
+  total_steps: 60000
+  vis_every: 500
+  warmup_steps: 200
+  weight_decay: 0.01
+
+----- outputs/runs/no_masking/config_used.yaml
+backbone:
+  cache_dir: outputs/cache
+  dim: 768
+  dinov3_weights: null
+  name: dinov2_vitb14_reg
+  patch: 14
+data:
+  depth_scale: 0.001
+  grid_res: 64
+  image_root: /home/vsparekh/3DRealCars-English
+  input_res: 518
+  labels_root: /home/vsparekh/3DRealCars-Labels
+  max_frames_per_car: null
+  max_pairs_per_car: 200
+  motion_quality_thresh: 0.5
+  num_workers: 24
+  occlusion_thresh: 0.05
+  split_file: configs/split.json
+  test_cars: lab_test
+  theta_max: 80.0
+  theta_min: 30.0
+  train_cars: lab_train
+loss:
+  corr_normalize: true
+  corr_pow: 0.5
+  corr_temp: 20.0
+  cross_instance: pseudo
+  pseudo_sim_thresh: 0.7
+  sphere_temp: 10.0
+  visibility_masking: false
+  w_corr: 1.0
+  w_cross: 0.25
+  w_orient: 1.0
+  w_sphere: 0.5
+model:
+  descriptor_dim: 64
+  descriptor_res: 64
+  film: true
+  hidden_dim: 256
+  num_blocks: 2
+  num_heads: 8
+  orientation: 6d
+train:
+  amp: true
+  batch_size: 16
+  ckpt_every: 500
+  eval_every: 2000
+  log_every: 25
+  lr: 0.0001
+  out_dir: outputs/runs/no_masking
+  seed: 0
+  total_steps: 60000
+  vis_every: 500
+  warmup_steps: 200
+  weight_decay: 0.01
+
+
+=== SCALE PARAMS IN CONFIGS ===
+configs/ablations/dinov3.yaml:9:  input_res: 512               # patch 16: must be /16  TOBECHANGED 896 (3090)
+configs/base.yaml:1:# Base config — dev-PC defaults (RTX 3070 8 GB). Grep TOBECHANGED before lab runs.
+configs/base.yaml:7:  train_cars: lab_train        # TOBECHANGED lab_train (3090; 400 cars, see split.json)
+configs/base.yaml:8:  test_cars: lab_test    # TOBECHANGED lab_test (3090; lab PC has cars 0000-0499 only)
+configs/base.yaml:9:  input_res: 518               # TOBECHANGED 896 (3090)
+configs/base.yaml:10:  grid_res: 64
+configs/base.yaml:18:  num_workers: 24               # TOBECHANGED 8 (3090)
+configs/base.yaml:21:  name: dinov2_vitb14_reg      # TOBECHANGED dinov3 (3090; needs gated weights, see README)
+configs/base.yaml:32:  descriptor_res: 64
+configs/base.yaml:50:  batch_size: 16                # pairs per batch  TOBECHANGED 16 (3090)
+configs/base.yaml:53:  total_steps: 60000            # TOBECHANGED 60000 (3090)
+configs/base.yaml:54:  warmup_steps: 200
+configs/base.yaml:59:  eval_every: 2000              # TOBECHANGED 2000 (3090)
+
+=== FIGURES PRESENT ===
+  outputs/diagnostics/matches_0435_frame_00225__0499_frame_00174.jpg
+  outputs/diagnostics/matches_0436_frame_00310__0457_frame_00379.jpg
+  outputs/diagnostics/matches_0461_frame_00387__0499_frame_00216.jpg
+  outputs/diagnostics/matches_0461_frame_00387__0499_frame_00722.jpg
+  outputs/diagnostics/matches_0461_frame_00387__0499_frame_00818.jpg
+  outputs/diagnostics/matches_0461_frame_00387__0499_frame_00940.jpg
+  outputs/paper/landmarks_qualitative_azimuth.jpg
+  outputs/paper/landmarks_qualitative_cross_none.jpg
+  outputs/paper/landmarks_qualitative.jpg
+  outputs/paper/symmetry_confusion_dinov2_vitb14_reg.png
+  outputs/paper/symmetry_confusion_model_azimuth.png
+  outputs/paper/symmetry_confusion_model_cross_exchange.png
+  outputs/paper/symmetry_confusion_model_cross_none.png
+  outputs/paper/symmetry_confusion_model.png
+  outputs/runs/azimuth/vis/match_000500.jpg
+  outputs/runs/azimuth/vis/match_001000.jpg
+  outputs/runs/azimuth/vis/match_001500.jpg
+  outputs/runs/azimuth/vis/match_002000.jpg
+  outputs/runs/azimuth/vis/match_002500.jpg
+  outputs/runs/azimuth/vis/match_003000.jpg
+  outputs/runs/azimuth/vis/match_003500.jpg
+  outputs/runs/azimuth/vis/match_004000.jpg
+  outputs/runs/azimuth/vis/match_004500.jpg
+  outputs/runs/azimuth/vis/match_005000.jpg
+  outputs/runs/azimuth/vis/match_005500.jpg
+  outputs/runs/azimuth/vis/match_006000.jpg
+  outputs/runs/azimuth/vis/match_006500.jpg
+  outputs/runs/azimuth/vis/match_007000.jpg
+  outputs/runs/azimuth/vis/match_007500.jpg
+  outputs/runs/azimuth/vis/match_008000.jpg
+  outputs/runs/azimuth/vis/match_008500.jpg
+  outputs/runs/azimuth/vis/match_009000.jpg
+  outputs/runs/azimuth/vis/match_009500.jpg
+  outputs/runs/azimuth/vis/match_010000.jpg
+  outputs/runs/azimuth/vis/match_010500.jpg
+  outputs/runs/azimuth/vis/match_011000.jpg
+  outputs/runs/azimuth/vis/match_011500.jpg
+  outputs/runs/azimuth/vis/match_012000.jpg
+  outputs/runs/azimuth/vis/match_012500.jpg
+  outputs/runs/azimuth/vis/match_013000.jpg
+  outputs/runs/azimuth/vis/match_013500.jpg
+  outputs/runs/azimuth/vis/match_014000.jpg
+  outputs/runs/azimuth/vis/match_014500.jpg
+  outputs/runs/azimuth/vis/match_015000.jpg
+  outputs/runs/azimuth/vis/match_015500.jpg
+  outputs/runs/azimuth/vis/match_016000.jpg
+  outputs/runs/azimuth/vis/match_016500.jpg
+  outputs/runs/azimuth/vis/match_017000.jpg
+  outputs/runs/azimuth/vis/match_017500.jpg
+  outputs/runs/azimuth/vis/match_018000.jpg
+  outputs/runs/azimuth/vis/match_018500.jpg
+  outputs/runs/azimuth/vis/match_019000.jpg
+  outputs/runs/azimuth/vis/match_019500.jpg
+  outputs/runs/azimuth/vis/match_020000.jpg
+  outputs/runs/azimuth/vis/match_020500.jpg
+  outputs/runs/azimuth/vis/match_021000.jpg
+  outputs/runs/azimuth/vis/match_021500.jpg
+  outputs/runs/azimuth/vis/match_022000.jpg
+  outputs/runs/azimuth/vis/match_022500.jpg
+  outputs/runs/azimuth/vis/match_023000.jpg
+  outputs/runs/azimuth/vis/match_023500.jpg
+  outputs/runs/azimuth/vis/match_024000.jpg
+  outputs/runs/azimuth/vis/match_024500.jpg
+  outputs/runs/azimuth/vis/match_025000.jpg
+  outputs/runs/azimuth/vis/match_025500.jpg
+  outputs/runs/azimuth/vis/match_026000.jpg
+  outputs/runs/azimuth/vis/match_026500.jpg
+  outputs/runs/azimuth/vis/match_027000.jpg
+  outputs/runs/azimuth/vis/match_027500.jpg
+  outputs/runs/azimuth/vis/match_028000.jpg
+  outputs/runs/azimuth/vis/match_028500.jpg
+  outputs/runs/azimuth/vis/match_029000.jpg
+  outputs/runs/azimuth/vis/match_029500.jpg
+  outputs/runs/azimuth/vis/match_030000.jpg
+  outputs/runs/azimuth/vis/match_030500.jpg
+  outputs/runs/azimuth/vis/match_031000.jpg
+  outputs/runs/azimuth/vis/match_031500.jpg
+  outputs/runs/azimuth/vis/match_032000.jpg
+  outputs/runs/azimuth/vis/match_032500.jpg
+  outputs/runs/azimuth/vis/match_033000.jpg
+  outputs/runs/azimuth/vis/match_033500.jpg
+  outputs/runs/azimuth/vis/match_034000.jpg
+  outputs/runs/azimuth/vis/match_034500.jpg
+  outputs/runs/azimuth/vis/match_035000.jpg
+  outputs/runs/azimuth/vis/match_035500.jpg
+  outputs/runs/azimuth/vis/match_036000.jpg
+  outputs/runs/azimuth/vis/match_036500.jpg
+  outputs/runs/azimuth/vis/match_037000.jpg
+  outputs/runs/azimuth/vis/match_037500.jpg
+  outputs/runs/azimuth/vis/match_038000.jpg
+  outputs/runs/azimuth/vis/match_038500.jpg
+  outputs/runs/azimuth/vis/match_039000.jpg
+  outputs/runs/azimuth/vis/match_039500.jpg
+  outputs/runs/azimuth/vis/match_040000.jpg
+  outputs/runs/azimuth/vis/match_040500.jpg
+  outputs/runs/azimuth/vis/match_041000.jpg
+  outputs/runs/azimuth/vis/match_041500.jpg
+  outputs/runs/azimuth/vis/match_042000.jpg
+  outputs/runs/azimuth/vis/match_042500.jpg
+  outputs/runs/azimuth/vis/match_043000.jpg
+  outputs/runs/azimuth/vis/match_043500.jpg
+  outputs/runs/azimuth/vis/match_044000.jpg
+  outputs/runs/azimuth/vis/match_044500.jpg
+  outputs/runs/azimuth/vis/match_045000.jpg
+  outputs/runs/azimuth/vis/match_045500.jpg
+  outputs/runs/azimuth/vis/match_046000.jpg
+  outputs/runs/azimuth/vis/match_046500.jpg
+  outputs/runs/azimuth/vis/match_047000.jpg
+  outputs/runs/azimuth/vis/match_047500.jpg
+  outputs/runs/azimuth/vis/match_048000.jpg
+  outputs/runs/azimuth/vis/match_048500.jpg
+  outputs/runs/azimuth/vis/match_049000.jpg
+  outputs/runs/azimuth/vis/match_049500.jpg
+  outputs/runs/azimuth/vis/match_050000.jpg
+  outputs/runs/azimuth/vis/match_050500.jpg
+  outputs/runs/azimuth/vis/match_051000.jpg
+  outputs/runs/azimuth/vis/match_051500.jpg
+  outputs/runs/azimuth/vis/match_052000.jpg
+  outputs/runs/azimuth/vis/match_052500.jpg
+  outputs/runs/azimuth/vis/match_053000.jpg
+  outputs/runs/azimuth/vis/match_053500.jpg
+  outputs/runs/azimuth/vis/match_054000.jpg
+  outputs/runs/azimuth/vis/match_054500.jpg
+  outputs/runs/azimuth/vis/match_055000.jpg
+  outputs/runs/azimuth/vis/match_055500.jpg
+  outputs/runs/azimuth/vis/match_056000.jpg
+  outputs/runs/azimuth/vis/match_056500.jpg
+  outputs/runs/azimuth/vis/match_057000.jpg
+  outputs/runs/azimuth/vis/match_057500.jpg
+  outputs/runs/azimuth/vis/match_058000.jpg
+  outputs/runs/azimuth/vis/match_058500.jpg
+  outputs/runs/azimuth/vis/match_059000.jpg
+  outputs/runs/azimuth/vis/match_059500.jpg
+  outputs/runs/azimuth/vis/match_060000.jpg
+  outputs/runs/cross_exchange/vis/match_000500.jpg
+  outputs/runs/cross_exchange/vis/match_001000.jpg
+  outputs/runs/cross_exchange/vis/match_001500.jpg
+  outputs/runs/cross_exchange/vis/match_002000.jpg
+  outputs/runs/cross_exchange/vis/match_002500.jpg
+  outputs/runs/cross_exchange/vis/match_003000.jpg
+  outputs/runs/cross_exchange/vis/match_003500.jpg
+  outputs/runs/cross_exchange/vis/match_004000.jpg
+  outputs/runs/cross_exchange/vis/match_004500.jpg
+  outputs/runs/cross_exchange/vis/match_005000.jpg
+  outputs/runs/cross_exchange/vis/match_005500.jpg
+  outputs/runs/cross_exchange/vis/match_006000.jpg
+  outputs/runs/cross_exchange/vis/match_006500.jpg
+  outputs/runs/cross_exchange/vis/match_007000.jpg
+  outputs/runs/cross_exchange/vis/match_007500.jpg
+  outputs/runs/cross_exchange/vis/match_008000.jpg
+  outputs/runs/cross_exchange/vis/match_008500.jpg
+  outputs/runs/cross_exchange/vis/match_009000.jpg
+  outputs/runs/cross_exchange/vis/match_009500.jpg
+  outputs/runs/cross_exchange/vis/match_010000.jpg
+  outputs/runs/cross_exchange/vis/match_010500.jpg
+  outputs/runs/cross_exchange/vis/match_011000.jpg
+  outputs/runs/cross_exchange/vis/match_011500.jpg
+  outputs/runs/cross_exchange/vis/match_012000.jpg
+  outputs/runs/cross_exchange/vis/match_012500.jpg
+  outputs/runs/cross_exchange/vis/match_013000.jpg
+  outputs/runs/cross_exchange/vis/match_013500.jpg
+  outputs/runs/cross_exchange/vis/match_014000.jpg
+  outputs/runs/cross_exchange/vis/match_014500.jpg
+  outputs/runs/cross_exchange/vis/match_015000.jpg
+  outputs/runs/cross_exchange/vis/match_015500.jpg
+  outputs/runs/cross_exchange/vis/match_016000.jpg
+  outputs/runs/cross_exchange/vis/match_016500.jpg
+  outputs/runs/cross_exchange/vis/match_017000.jpg
+  outputs/runs/cross_exchange/vis/match_017500.jpg
+  outputs/runs/cross_exchange/vis/match_018000.jpg
+  outputs/runs/cross_exchange/vis/match_018500.jpg
+  outputs/runs/cross_exchange/vis/match_019000.jpg
+  outputs/runs/cross_exchange/vis/match_019500.jpg
+  outputs/runs/cross_exchange/vis/match_020000.jpg
+  outputs/runs/cross_exchange/vis/match_020500.jpg
+  outputs/runs/cross_exchange/vis/match_021000.jpg
+  outputs/runs/cross_exchange/vis/match_021500.jpg
+  outputs/runs/cross_exchange/vis/match_022000.jpg
+  outputs/runs/cross_exchange/vis/match_022500.jpg
+  outputs/runs/cross_exchange/vis/match_023000.jpg
+  outputs/runs/cross_exchange/vis/match_023500.jpg
+  outputs/runs/cross_exchange/vis/match_024000.jpg
+  outputs/runs/cross_exchange/vis/match_024500.jpg
+  outputs/runs/cross_exchange/vis/match_025000.jpg
+  outputs/runs/cross_exchange/vis/match_025500.jpg
+  outputs/runs/cross_exchange/vis/match_026000.jpg
+  outputs/runs/cross_exchange/vis/match_026500.jpg
+  outputs/runs/cross_exchange/vis/match_027000.jpg
+  outputs/runs/cross_exchange/vis/match_027500.jpg
+  outputs/runs/cross_exchange/vis/match_028000.jpg
+  outputs/runs/cross_exchange/vis/match_028500.jpg
+  outputs/runs/cross_exchange/vis/match_029000.jpg
+  outputs/runs/cross_exchange/vis/match_029500.jpg
+  outputs/runs/cross_exchange/vis/match_030000.jpg
+  outputs/runs/cross_exchange/vis/match_030500.jpg
+  outputs/runs/cross_exchange/vis/match_031000.jpg
+  outputs/runs/cross_exchange/vis/match_031500.jpg
+  outputs/runs/cross_exchange/vis/match_032000.jpg
+  outputs/runs/cross_exchange/vis/match_032500.jpg
+  outputs/runs/cross_exchange/vis/match_033000.jpg
+  outputs/runs/cross_exchange/vis/match_033500.jpg
+  outputs/runs/cross_exchange/vis/match_034000.jpg
+  outputs/runs/cross_exchange/vis/match_034500.jpg
+  outputs/runs/cross_exchange/vis/match_035000.jpg
+  outputs/runs/cross_exchange/vis/match_035500.jpg
+  outputs/runs/cross_exchange/vis/match_036000.jpg
+  outputs/runs/cross_exchange/vis/match_036500.jpg
+  outputs/runs/cross_exchange/vis/match_037000.jpg
+  outputs/runs/cross_exchange/vis/match_037500.jpg
+  outputs/runs/cross_exchange/vis/match_038000.jpg
+  outputs/runs/cross_exchange/vis/match_038500.jpg
+  outputs/runs/cross_exchange/vis/match_039000.jpg
+  outputs/runs/cross_exchange/vis/match_039500.jpg
+  outputs/runs/cross_exchange/vis/match_040000.jpg
+  outputs/runs/cross_exchange/vis/match_040500.jpg
+  outputs/runs/cross_exchange/vis/match_041000.jpg
+  outputs/runs/cross_exchange/vis/match_041500.jpg
+  outputs/runs/cross_exchange/vis/match_042000.jpg
+  outputs/runs/cross_exchange/vis/match_042500.jpg
+  outputs/runs/cross_exchange/vis/match_043000.jpg
+  outputs/runs/cross_exchange/vis/match_043500.jpg
+  outputs/runs/cross_exchange/vis/match_044000.jpg
+  outputs/runs/cross_exchange/vis/match_044500.jpg
+  outputs/runs/cross_exchange/vis/match_045000.jpg
+  outputs/runs/cross_exchange/vis/match_045500.jpg
+  outputs/runs/cross_exchange/vis/match_046000.jpg
+  outputs/runs/cross_exchange/vis/match_046500.jpg
+  outputs/runs/cross_exchange/vis/match_047000.jpg
+  outputs/runs/cross_exchange/vis/match_047500.jpg
+  outputs/runs/cross_exchange/vis/match_048000.jpg
+  outputs/runs/cross_exchange/vis/match_048500.jpg
+  outputs/runs/cross_exchange/vis/match_049000.jpg
+  outputs/runs/cross_exchange/vis/match_049500.jpg
+  outputs/runs/cross_exchange/vis/match_050000.jpg
+  outputs/runs/cross_exchange/vis/match_050500.jpg
+  outputs/runs/cross_exchange/vis/match_051000.jpg
+  outputs/runs/cross_exchange/vis/match_051500.jpg
+  outputs/runs/cross_exchange/vis/match_052000.jpg
+  outputs/runs/cross_exchange/vis/match_052500.jpg
+  outputs/runs/cross_exchange/vis/match_053000.jpg
+  outputs/runs/cross_exchange/vis/match_053500.jpg
+  outputs/runs/cross_exchange/vis/match_054000.jpg
+  outputs/runs/cross_exchange/vis/match_054500.jpg
+  outputs/runs/cross_exchange/vis/match_055000.jpg
+  outputs/runs/cross_exchange/vis/match_055500.jpg
+  outputs/runs/cross_exchange/vis/match_056000.jpg
+  outputs/runs/cross_exchange/vis/match_056500.jpg
+  outputs/runs/cross_exchange/vis/match_057000.jpg
+  outputs/runs/cross_exchange/vis/match_057500.jpg
+  outputs/runs/cross_exchange/vis/match_058000.jpg
+  outputs/runs/cross_exchange/vis/match_058500.jpg
+  outputs/runs/cross_exchange/vis/match_059000.jpg
+  outputs/runs/cross_exchange/vis/match_059500.jpg
+  outputs/runs/cross_exchange/vis/match_060000.jpg
+  outputs/runs/cross_none/vis/match_000500.jpg
+  outputs/runs/cross_none/vis/match_001000.jpg
+  outputs/runs/cross_none/vis/match_001500.jpg
+  outputs/runs/cross_none/vis/match_002000.jpg
+  outputs/runs/cross_none/vis/match_002500.jpg
+  outputs/runs/cross_none/vis/match_003000.jpg
+  outputs/runs/cross_none/vis/match_003500.jpg
+  outputs/runs/cross_none/vis/match_004000.jpg
+  outputs/runs/cross_none/vis/match_004500.jpg
+  outputs/runs/cross_none/vis/match_005000.jpg
+  outputs/runs/cross_none/vis/match_005500.jpg
+  outputs/runs/cross_none/vis/match_006000.jpg
+  outputs/runs/cross_none/vis/match_006500.jpg
+  outputs/runs/cross_none/vis/match_007000.jpg
+  outputs/runs/cross_none/vis/match_007500.jpg
+  outputs/runs/cross_none/vis/match_008000.jpg
+  outputs/runs/cross_none/vis/match_008500.jpg
+  outputs/runs/cross_none/vis/match_009000.jpg
+  outputs/runs/cross_none/vis/match_009500.jpg
+  outputs/runs/cross_none/vis/match_010000.jpg
+  outputs/runs/cross_none/vis/match_010500.jpg
+  outputs/runs/cross_none/vis/match_011000.jpg
+  outputs/runs/cross_none/vis/match_011500.jpg
+  outputs/runs/cross_none/vis/match_012000.jpg
+  outputs/runs/cross_none/vis/match_012500.jpg
+  outputs/runs/cross_none/vis/match_013000.jpg
+  outputs/runs/cross_none/vis/match_013500.jpg
+  outputs/runs/cross_none/vis/match_014000.jpg
+  outputs/runs/cross_none/vis/match_014500.jpg
+  outputs/runs/cross_none/vis/match_015000.jpg
+  outputs/runs/cross_none/vis/match_015500.jpg
+  outputs/runs/cross_none/vis/match_016000.jpg
+  outputs/runs/cross_none/vis/match_016500.jpg
+  outputs/runs/cross_none/vis/match_017000.jpg
+  outputs/runs/cross_none/vis/match_017500.jpg
+  outputs/runs/cross_none/vis/match_018000.jpg
+  outputs/runs/cross_none/vis/match_018500.jpg
+  outputs/runs/cross_none/vis/match_019000.jpg
+  outputs/runs/cross_none/vis/match_019500.jpg
+  outputs/runs/cross_none/vis/match_020000.jpg
+  outputs/runs/cross_none/vis/match_020500.jpg
+  outputs/runs/cross_none/vis/match_021000.jpg
+  outputs/runs/cross_none/vis/match_021500.jpg
+  outputs/runs/cross_none/vis/match_022000.jpg
+  outputs/runs/cross_none/vis/match_022500.jpg
+  outputs/runs/cross_none/vis/match_023000.jpg
+  outputs/runs/cross_none/vis/match_023500.jpg
+  outputs/runs/cross_none/vis/match_024000.jpg
+  outputs/runs/cross_none/vis/match_024500.jpg
+  outputs/runs/cross_none/vis/match_025000.jpg
+  outputs/runs/cross_none/vis/match_025500.jpg
+  outputs/runs/cross_none/vis/match_026000.jpg
+  outputs/runs/cross_none/vis/match_026500.jpg
+  outputs/runs/cross_none/vis/match_027000.jpg
+  outputs/runs/cross_none/vis/match_027500.jpg
+  outputs/runs/cross_none/vis/match_028000.jpg
+  outputs/runs/cross_none/vis/match_028500.jpg
+  outputs/runs/cross_none/vis/match_029000.jpg
+  outputs/runs/cross_none/vis/match_029500.jpg
+  outputs/runs/cross_none/vis/match_030000.jpg
+  outputs/runs/cross_none/vis/match_030500.jpg
+  outputs/runs/cross_none/vis/match_031000.jpg
+  outputs/runs/cross_none/vis/match_031500.jpg
+  outputs/runs/cross_none/vis/match_032000.jpg
+  outputs/runs/cross_none/vis/match_032500.jpg
+  outputs/runs/cross_none/vis/match_033000.jpg
+  outputs/runs/cross_none/vis/match_033500.jpg
+  outputs/runs/cross_none/vis/match_034000.jpg
+  outputs/runs/cross_none/vis/match_034500.jpg
+  outputs/runs/cross_none/vis/match_035000.jpg
+  outputs/runs/cross_none/vis/match_035500.jpg
+  outputs/runs/cross_none/vis/match_036000.jpg
+  outputs/runs/cross_none/vis/match_036500.jpg
+  outputs/runs/cross_none/vis/match_037000.jpg
+  outputs/runs/cross_none/vis/match_037500.jpg
+  outputs/runs/cross_none/vis/match_038000.jpg
+  outputs/runs/cross_none/vis/match_038500.jpg
+  outputs/runs/cross_none/vis/match_039000.jpg
+  outputs/runs/cross_none/vis/match_039500.jpg
+  outputs/runs/cross_none/vis/match_040000.jpg
+  outputs/runs/cross_none/vis/match_040500.jpg
+  outputs/runs/cross_none/vis/match_041000.jpg
+  outputs/runs/cross_none/vis/match_041500.jpg
+  outputs/runs/cross_none/vis/match_042000.jpg
+  outputs/runs/cross_none/vis/match_042500.jpg
+  outputs/runs/cross_none/vis/match_043000.jpg
+  outputs/runs/cross_none/vis/match_043500.jpg
+  outputs/runs/cross_none/vis/match_044000.jpg
+  outputs/runs/cross_none/vis/match_044500.jpg
+  outputs/runs/cross_none/vis/match_045000.jpg
+  outputs/runs/cross_none/vis/match_045500.jpg
+  outputs/runs/cross_none/vis/match_046000.jpg
+  outputs/runs/cross_none/vis/match_046500.jpg
+  outputs/runs/cross_none/vis/match_047000.jpg
+  outputs/runs/cross_none/vis/match_047500.jpg
+  outputs/runs/cross_none/vis/match_048000.jpg
+  outputs/runs/cross_none/vis/match_048500.jpg
+  outputs/runs/cross_none/vis/match_049000.jpg
+  outputs/runs/cross_none/vis/match_049500.jpg
+  outputs/runs/cross_none/vis/match_050000.jpg
+  outputs/runs/cross_none/vis/match_050500.jpg
+  outputs/runs/cross_none/vis/match_051000.jpg
+  outputs/runs/cross_none/vis/match_051500.jpg
+  outputs/runs/cross_none/vis/match_052000.jpg
+  outputs/runs/cross_none/vis/match_052500.jpg
+  outputs/runs/cross_none/vis/match_053000.jpg
+  outputs/runs/cross_none/vis/match_053500.jpg
+  outputs/runs/cross_none/vis/match_054000.jpg
+  outputs/runs/cross_none/vis/match_054500.jpg
+  outputs/runs/cross_none/vis/match_055000.jpg
+  outputs/runs/cross_none/vis/match_055500.jpg
+  outputs/runs/cross_none/vis/match_056000.jpg
+  outputs/runs/cross_none/vis/match_056500.jpg
+  outputs/runs/cross_none/vis/match_057000.jpg
+  outputs/runs/cross_none/vis/match_057500.jpg
+  outputs/runs/cross_none/vis/match_058000.jpg
+  outputs/runs/cross_none/vis/match_058500.jpg
+  outputs/runs/cross_none/vis/match_059000.jpg
+  outputs/runs/cross_none/vis/match_059500.jpg
+  outputs/runs/cross_none/vis/match_060000.jpg
+  outputs/runs/dinov3/vis/match_000500.jpg
+  outputs/runs/dinov3/vis/match_001000.jpg
+  outputs/runs/dinov3/vis/match_001500.jpg
+  outputs/runs/dinov3/vis/match_002000.jpg
+  outputs/runs/dinov3/vis/match_002500.jpg
+  outputs/runs/dinov3/vis/match_003000.jpg
+  outputs/runs/dinov3/vis/match_003500.jpg
+  outputs/runs/dinov3/vis/match_004000.jpg
+  outputs/runs/dinov3/vis/match_004500.jpg
+  outputs/runs/dinov3/vis/match_005000.jpg
+  outputs/runs/dinov3/vis/match_005500.jpg
+  outputs/runs/dinov3/vis/match_006000.jpg
+  outputs/runs/dinov3/vis/match_006500.jpg
+  outputs/runs/dinov3/vis/match_007000.jpg
+  outputs/runs/dinov3/vis/match_007500.jpg
+  outputs/runs/dinov3/vis/match_008000.jpg
+  outputs/runs/dinov3/vis/match_008500.jpg
+  outputs/runs/dinov3/vis/match_009000.jpg
+  outputs/runs/dinov3/vis/match_009500.jpg
+  outputs/runs/dinov3/vis/match_010000.jpg
+  outputs/runs/dinov3/vis/match_010500.jpg
+  outputs/runs/dinov3/vis/match_011000.jpg
+  outputs/runs/dinov3/vis/match_011500.jpg
+  outputs/runs/dinov3/vis/match_012000.jpg
+  outputs/runs/dinov3/vis/match_012500.jpg
+  outputs/runs/dinov3/vis/match_013000.jpg
+  outputs/runs/dinov3/vis/match_013500.jpg
+  outputs/runs/dinov3/vis/match_014000.jpg
+  outputs/runs/dinov3/vis/match_014500.jpg
+  outputs/runs/dinov3/vis/match_015000.jpg
+  outputs/runs/dinov3/vis/match_015500.jpg
+  outputs/runs/dinov3/vis/match_016000.jpg
+  outputs/runs/dinov3/vis/match_016500.jpg
+  outputs/runs/dinov3/vis/match_017000.jpg
+  outputs/runs/dinov3/vis/match_017500.jpg
+  outputs/runs/dinov3/vis/match_018000.jpg
+  outputs/runs/dinov3/vis/match_018500.jpg
+  outputs/runs/dinov3/vis/match_019000.jpg
+  outputs/runs/dinov3/vis/match_019500.jpg
+  outputs/runs/dinov3/vis/match_020000.jpg
+  outputs/runs/dinov3/vis/match_020500.jpg
+  outputs/runs/dinov3/vis/match_021000.jpg
+  outputs/runs/dinov3/vis/match_021500.jpg
+  outputs/runs/dinov3/vis/match_022000.jpg
+  outputs/runs/dinov3/vis/match_022500.jpg
+  outputs/runs/dinov3/vis/match_023000.jpg
+  outputs/runs/dinov3/vis/match_023500.jpg
+  outputs/runs/dinov3/vis/match_024000.jpg
+  outputs/runs/dinov3/vis/match_024500.jpg
+  outputs/runs/dinov3/vis/match_025000.jpg
+  outputs/runs/dinov3/vis/match_025500.jpg
+  outputs/runs/dinov3/vis/match_026000.jpg
+  outputs/runs/dinov3/vis/match_026500.jpg
+  outputs/runs/dinov3/vis/match_027000.jpg
+  outputs/runs/dinov3/vis/match_027500.jpg
+  outputs/runs/dinov3/vis/match_028000.jpg
+  outputs/runs/dinov3/vis/match_028500.jpg
+  outputs/runs/dinov3/vis/match_029000.jpg
+  outputs/runs/dinov3/vis/match_029500.jpg
+  outputs/runs/dinov3/vis/match_030000.jpg
+  outputs/runs/dinov3/vis/match_030500.jpg
+  outputs/runs/dinov3/vis/match_031000.jpg
+  outputs/runs/dinov3/vis/match_031500.jpg
+  outputs/runs/dinov3/vis/match_032000.jpg
+  outputs/runs/dinov3/vis/match_032500.jpg
+  outputs/runs/dinov3/vis/match_033000.jpg
+  outputs/runs/dinov3/vis/match_033500.jpg
+  outputs/runs/dinov3/vis/match_034000.jpg
+  outputs/runs/dinov3/vis/match_034500.jpg
+  outputs/runs/dinov3/vis/match_035000.jpg
+  outputs/runs/dinov3/vis/match_035500.jpg
+  outputs/runs/dinov3/vis/match_036000.jpg
+  outputs/runs/dinov3/vis/match_036500.jpg
+  outputs/runs/dinov3/vis/match_037000.jpg
+  outputs/runs/dinov3/vis/match_037500.jpg
+  outputs/runs/dinov3/vis/match_038000.jpg
+  outputs/runs/dinov3/vis/match_038500.jpg
+  outputs/runs/dinov3/vis/match_039000.jpg
+  outputs/runs/dinov3/vis/match_039500.jpg
+  outputs/runs/dinov3/vis/match_040000.jpg
+  outputs/runs/dinov3/vis/match_040500.jpg
+  outputs/runs/dinov3/vis/match_041000.jpg
+  outputs/runs/dinov3/vis/match_041500.jpg
+  outputs/runs/dinov3/vis/match_042000.jpg
+  outputs/runs/dinov3/vis/match_042500.jpg
+  outputs/runs/dinov3/vis/match_043000.jpg
+  outputs/runs/dinov3/vis/match_043500.jpg
+  outputs/runs/dinov3/vis/match_044000.jpg
+  outputs/runs/dinov3/vis/match_044500.jpg
+  outputs/runs/dinov3/vis/match_045000.jpg
+  outputs/runs/dinov3/vis/match_045500.jpg
+  outputs/runs/dinov3/vis/match_046000.jpg
+  outputs/runs/dinov3/vis/match_046500.jpg
+  outputs/runs/dinov3/vis/match_047000.jpg
+  outputs/runs/dinov3/vis/match_047500.jpg
+  outputs/runs/dinov3/vis/match_048000.jpg
+  outputs/runs/dinov3/vis/match_048500.jpg
+  outputs/runs/dinov3/vis/match_049000.jpg
+  outputs/runs/dinov3/vis/match_049500.jpg
+  outputs/runs/dinov3/vis/match_050000.jpg
+  outputs/runs/dinov3/vis/match_050500.jpg
+  outputs/runs/dinov3/vis/match_051000.jpg
+  outputs/runs/dinov3/vis/match_051500.jpg
+  outputs/runs/dinov3/vis/match_052000.jpg
+  outputs/runs/dinov3/vis/match_052500.jpg
+  outputs/runs/dinov3/vis/match_053000.jpg
+  outputs/runs/dinov3/vis/match_053500.jpg
+  outputs/runs/dinov3/vis/match_054000.jpg
+  outputs/runs/dinov3/vis/match_054500.jpg
+  outputs/runs/dinov3/vis/match_055000.jpg
+  outputs/runs/dinov3/vis/match_055500.jpg
+  outputs/runs/dinov3/vis/match_056000.jpg
+  outputs/runs/dinov3/vis/match_056500.jpg
+  outputs/runs/dinov3/vis/match_057000.jpg
+  outputs/runs/dinov3/vis/match_057500.jpg
+  outputs/runs/dinov3/vis/match_058000.jpg
+  outputs/runs/dinov3/vis/match_058500.jpg
+  outputs/runs/dinov3/vis/match_059000.jpg
+  outputs/runs/dinov3/vis/match_059500.jpg
+  outputs/runs/dinov3/vis/match_060000.jpg
+  outputs/runs/full/vis/match_000500.jpg
+  outputs/runs/full/vis/match_001000.jpg
+  outputs/runs/full/vis/match_001500.jpg
+  outputs/runs/full/vis/match_002000.jpg
+  outputs/runs/full/vis/match_002500.jpg
+  outputs/runs/full/vis/match_003000.jpg
+  outputs/runs/full/vis/match_003500.jpg
+  outputs/runs/full/vis/match_004000.jpg
+  outputs/runs/full/vis/match_004500.jpg
+  outputs/runs/full/vis/match_005000.jpg
+  outputs/runs/full/vis/match_005500.jpg
+  outputs/runs/full/vis/match_006000.jpg
+  outputs/runs/full/vis/match_006500.jpg
+  outputs/runs/full/vis/match_007000.jpg
+  outputs/runs/full/vis/match_007500.jpg
+  outputs/runs/full/vis/match_008000.jpg
+  outputs/runs/full/vis/match_008500.jpg
+  outputs/runs/full/vis/match_009000.jpg
+  outputs/runs/full/vis/match_009500.jpg
+  outputs/runs/full/vis/match_010000.jpg
+  outputs/runs/full/vis/match_010500.jpg
+  outputs/runs/full/vis/match_011000.jpg
+  outputs/runs/full/vis/match_011500.jpg
+  outputs/runs/full/vis/match_012000.jpg
+  outputs/runs/full/vis/match_012500.jpg
+  outputs/runs/full/vis/match_013000.jpg
+  outputs/runs/full/vis/match_013500.jpg
+  outputs/runs/full/vis/match_014000.jpg
+  outputs/runs/full/vis/match_014500.jpg
+  outputs/runs/full/vis/match_015000.jpg
+  outputs/runs/full/vis/match_015500.jpg
+  outputs/runs/full/vis/match_016000.jpg
+  outputs/runs/full/vis/match_016500.jpg
+  outputs/runs/full/vis/match_017000.jpg
+  outputs/runs/full/vis/match_017500.jpg
+  outputs/runs/full/vis/match_018000.jpg
+  outputs/runs/full/vis/match_018500.jpg
+  outputs/runs/full/vis/match_019000.jpg
+  outputs/runs/full/vis/match_019500.jpg
+  outputs/runs/full/vis/match_020000.jpg
+  outputs/runs/full/vis/match_020500.jpg
+  outputs/runs/full/vis/match_021000.jpg
+  outputs/runs/full/vis/match_021500.jpg
+  outputs/runs/full/vis/match_022000.jpg
+  outputs/runs/full/vis/match_022500.jpg
+  outputs/runs/full/vis/match_023000.jpg
+  outputs/runs/full/vis/match_023500.jpg
+  outputs/runs/full/vis/match_024000.jpg
+  outputs/runs/full/vis/match_024500.jpg
+  outputs/runs/full/vis/match_025000.jpg
+  outputs/runs/full/vis/match_025500.jpg
+  outputs/runs/full/vis/match_026000.jpg
+  outputs/runs/full/vis/match_026500.jpg
+  outputs/runs/full/vis/match_027000.jpg
+  outputs/runs/full/vis/match_027500.jpg
+  outputs/runs/full/vis/match_028000.jpg
+  outputs/runs/full/vis/match_028500.jpg
+  outputs/runs/full/vis/match_029000.jpg
+  outputs/runs/full/vis/match_029500.jpg
+  outputs/runs/full/vis/match_030000.jpg
+  outputs/runs/full/vis/match_030500.jpg
+  outputs/runs/full/vis/match_031000.jpg
+  outputs/runs/full/vis/match_031500.jpg
+  outputs/runs/full/vis/match_032000.jpg
+  outputs/runs/full/vis/match_032500.jpg
+  outputs/runs/full/vis/match_033000.jpg
+  outputs/runs/full/vis/match_033500.jpg
+  outputs/runs/full/vis/match_034000.jpg
+  outputs/runs/full/vis/match_034500.jpg
+  outputs/runs/full/vis/match_035000.jpg
+  outputs/runs/full/vis/match_035500.jpg
+  outputs/runs/full/vis/match_036000.jpg
+  outputs/runs/full/vis/match_036500.jpg
+  outputs/runs/full/vis/match_037000.jpg
+  outputs/runs/full/vis/match_037500.jpg
+  outputs/runs/full/vis/match_038000.jpg
+  outputs/runs/full/vis/match_038500.jpg
+  outputs/runs/full/vis/match_039000.jpg
+  outputs/runs/full/vis/match_039500.jpg
+  outputs/runs/full/vis/match_040000.jpg
+  outputs/runs/full/vis/match_040500.jpg
+  outputs/runs/full/vis/match_041000.jpg
+  outputs/runs/full/vis/match_041500.jpg
+  outputs/runs/full/vis/match_042000.jpg
+  outputs/runs/full/vis/match_042500.jpg
+  outputs/runs/full/vis/match_043000.jpg
+  outputs/runs/full/vis/match_043500.jpg
+  outputs/runs/full/vis/match_044000.jpg
+  outputs/runs/full/vis/match_044500.jpg
+  outputs/runs/full/vis/match_045000.jpg
+  outputs/runs/full/vis/match_045500.jpg
+  outputs/runs/full/vis/match_046000.jpg
+  outputs/runs/full/vis/match_046500.jpg
+  outputs/runs/full/vis/match_047000.jpg
+  outputs/runs/full/vis/match_047500.jpg
+  outputs/runs/full/vis/match_048000.jpg
+  outputs/runs/full/vis/match_048500.jpg
+  outputs/runs/full/vis/match_049000.jpg
+  outputs/runs/full/vis/match_049500.jpg
+  outputs/runs/full/vis/match_050000.jpg
+  outputs/runs/full/vis/match_050500.jpg
+  outputs/runs/full/vis/match_051000.jpg
+  outputs/runs/full/vis/match_051500.jpg
+  outputs/runs/full/vis/match_052000.jpg
+  outputs/runs/full/vis/match_052500.jpg
+  outputs/runs/full/vis/match_053000.jpg
+  outputs/runs/full/vis/match_053500.jpg
+  outputs/runs/full/vis/match_054000.jpg
+  outputs/runs/full/vis/match_054500.jpg
+  outputs/runs/full/vis/match_055000.jpg
+  outputs/runs/full/vis/match_055500.jpg
+  outputs/runs/full/vis/match_056000.jpg
+  outputs/runs/full/vis/match_056500.jpg
+  outputs/runs/full/vis/match_057000.jpg
+  outputs/runs/full/vis/match_057500.jpg
+  outputs/runs/full/vis/match_058000.jpg
+  outputs/runs/full/vis/match_058500.jpg
+  outputs/runs/full/vis/match_059000.jpg
+  outputs/runs/full/vis/match_059500.jpg
+  outputs/runs/full/vis/match_060000.jpg
+  outputs/runs/no_film/vis/match_000500.jpg
+  outputs/runs/no_film/vis/match_001000.jpg
+  outputs/runs/no_film/vis/match_001500.jpg
+  outputs/runs/no_film/vis/match_002000.jpg
+  outputs/runs/no_film/vis/match_002500.jpg
+  outputs/runs/no_film/vis/match_003000.jpg
+  outputs/runs/no_film/vis/match_003500.jpg
+  outputs/runs/no_film/vis/match_004000.jpg
+  outputs/runs/no_film/vis/match_004500.jpg
+  outputs/runs/no_film/vis/match_005000.jpg
+  outputs/runs/no_film/vis/match_005500.jpg
+  outputs/runs/no_film/vis/match_006000.jpg
+  outputs/runs/no_film/vis/match_006500.jpg
+  outputs/runs/no_film/vis/match_007000.jpg
+  outputs/runs/no_film/vis/match_007500.jpg
+  outputs/runs/no_film/vis/match_008000.jpg
+  outputs/runs/no_film/vis/match_008500.jpg
+  outputs/runs/no_film/vis/match_009000.jpg
+  outputs/runs/no_film/vis/match_009500.jpg
+  outputs/runs/no_film/vis/match_010000.jpg
+  outputs/runs/no_film/vis/match_010500.jpg
+  outputs/runs/no_film/vis/match_011000.jpg
+  outputs/runs/no_film/vis/match_011500.jpg
+  outputs/runs/no_film/vis/match_012000.jpg
+  outputs/runs/no_film/vis/match_012500.jpg
+  outputs/runs/no_film/vis/match_013000.jpg
+  outputs/runs/no_film/vis/match_013500.jpg
+  outputs/runs/no_film/vis/match_014000.jpg
+  outputs/runs/no_film/vis/match_014500.jpg
+  outputs/runs/no_film/vis/match_015000.jpg
+  outputs/runs/no_film/vis/match_015500.jpg
+  outputs/runs/no_film/vis/match_016000.jpg
+  outputs/runs/no_film/vis/match_016500.jpg
+  outputs/runs/no_film/vis/match_017000.jpg
+  outputs/runs/no_film/vis/match_017500.jpg
+  outputs/runs/no_film/vis/match_018000.jpg
+  outputs/runs/no_film/vis/match_018500.jpg
+  outputs/runs/no_film/vis/match_019000.jpg
+  outputs/runs/no_film/vis/match_019500.jpg
+  outputs/runs/no_film/vis/match_020000.jpg
+  outputs/runs/no_film/vis/match_020500.jpg
+  outputs/runs/no_film/vis/match_021000.jpg
+  outputs/runs/no_film/vis/match_021500.jpg
+  outputs/runs/no_film/vis/match_022000.jpg
+  outputs/runs/no_film/vis/match_022500.jpg
+  outputs/runs/no_film/vis/match_023000.jpg
+  outputs/runs/no_film/vis/match_023500.jpg
+  outputs/runs/no_film/vis/match_024000.jpg
+  outputs/runs/no_film/vis/match_024500.jpg
+  outputs/runs/no_film/vis/match_025000.jpg
+  outputs/runs/no_film/vis/match_025500.jpg
+  outputs/runs/no_film/vis/match_026000.jpg
+  outputs/runs/no_film/vis/match_026500.jpg
+  outputs/runs/no_film/vis/match_027000.jpg
+  outputs/runs/no_film/vis/match_027500.jpg
+  outputs/runs/no_film/vis/match_028000.jpg
+  outputs/runs/no_film/vis/match_028500.jpg
+  outputs/runs/no_film/vis/match_029000.jpg
+  outputs/runs/no_film/vis/match_029500.jpg
+  outputs/runs/no_film/vis/match_030000.jpg
+  outputs/runs/no_film/vis/match_030500.jpg
+  outputs/runs/no_film/vis/match_031000.jpg
+  outputs/runs/no_film/vis/match_031500.jpg
+  outputs/runs/no_film/vis/match_032000.jpg
+  outputs/runs/no_film/vis/match_032500.jpg
+  outputs/runs/no_film/vis/match_033000.jpg
+  outputs/runs/no_film/vis/match_033500.jpg
+  outputs/runs/no_film/vis/match_034000.jpg
+  outputs/runs/no_film/vis/match_034500.jpg
+  outputs/runs/no_film/vis/match_035000.jpg
+  outputs/runs/no_film/vis/match_035500.jpg
+  outputs/runs/no_film/vis/match_036000.jpg
+  outputs/runs/no_film/vis/match_036500.jpg
+  outputs/runs/no_film/vis/match_037000.jpg
+  outputs/runs/no_film/vis/match_037500.jpg
+  outputs/runs/no_film/vis/match_038000.jpg
+  outputs/runs/no_film/vis/match_038500.jpg
+  outputs/runs/no_film/vis/match_039000.jpg
+  outputs/runs/no_film/vis/match_039500.jpg
+  outputs/runs/no_film/vis/match_040000.jpg
+  outputs/runs/no_film/vis/match_040500.jpg
+  outputs/runs/no_film/vis/match_041000.jpg
+  outputs/runs/no_film/vis/match_041500.jpg
+  outputs/runs/no_film/vis/match_042000.jpg
+  outputs/runs/no_film/vis/match_042500.jpg
+  outputs/runs/no_film/vis/match_043000.jpg
+  outputs/runs/no_film/vis/match_043500.jpg
+  outputs/runs/no_film/vis/match_044000.jpg
+  outputs/runs/no_film/vis/match_044500.jpg
+  outputs/runs/no_film/vis/match_045000.jpg
+  outputs/runs/no_film/vis/match_045500.jpg
+  outputs/runs/no_film/vis/match_046000.jpg
+  outputs/runs/no_film/vis/match_046500.jpg
+  outputs/runs/no_film/vis/match_047000.jpg
+  outputs/runs/no_film/vis/match_047500.jpg
+  outputs/runs/no_film/vis/match_048000.jpg
+  outputs/runs/no_film/vis/match_048500.jpg
+  outputs/runs/no_film/vis/match_049000.jpg
+  outputs/runs/no_film/vis/match_049500.jpg
+  outputs/runs/no_film/vis/match_050000.jpg
+  outputs/runs/no_film/vis/match_050500.jpg
+  outputs/runs/no_film/vis/match_051000.jpg
+  outputs/runs/no_film/vis/match_051500.jpg
+  outputs/runs/no_film/vis/match_052000.jpg
+  outputs/runs/no_film/vis/match_052500.jpg
+  outputs/runs/no_film/vis/match_053000.jpg
+  outputs/runs/no_film/vis/match_053500.jpg
+  outputs/runs/no_film/vis/match_054000.jpg
+  outputs/runs/no_film/vis/match_054500.jpg
+  outputs/runs/no_film/vis/match_055000.jpg
+  outputs/runs/no_film/vis/match_055500.jpg
+  outputs/runs/no_film/vis/match_056000.jpg
+  outputs/runs/no_film/vis/match_056500.jpg
+  outputs/runs/no_film/vis/match_057000.jpg
+  outputs/runs/no_film/vis/match_057500.jpg
+  outputs/runs/no_film/vis/match_058000.jpg
+  outputs/runs/no_film/vis/match_058500.jpg
+  outputs/runs/no_film/vis/match_059000.jpg
+  outputs/runs/no_film/vis/match_059500.jpg
+  outputs/runs/no_film/vis/match_060000.jpg
+  outputs/runs/no_masking/vis/match_000500.jpg
+  outputs/runs/no_masking/vis/match_001000.jpg
+  outputs/runs/no_masking/vis/match_001500.jpg
+  outputs/runs/no_masking/vis/match_002000.jpg
+  outputs/runs/no_masking/vis/match_002500.jpg
+  outputs/runs/no_masking/vis/match_003000.jpg
+  outputs/runs/no_masking/vis/match_003500.jpg
+  outputs/runs/no_masking/vis/match_004000.jpg
+  outputs/runs/no_masking/vis/match_004500.jpg
+  outputs/runs/no_masking/vis/match_005000.jpg
+  outputs/runs/no_masking/vis/match_005500.jpg
+  outputs/runs/no_masking/vis/match_006000.jpg
+  outputs/runs/no_masking/vis/match_006500.jpg
+  outputs/runs/no_masking/vis/match_007000.jpg
+  outputs/runs/no_masking/vis/match_007500.jpg
+  outputs/runs/no_masking/vis/match_008000.jpg
+  outputs/runs/no_masking/vis/match_008500.jpg
+  outputs/runs/no_masking/vis/match_009000.jpg
+  outputs/runs/no_masking/vis/match_009500.jpg
+  outputs/runs/no_masking/vis/match_010000.jpg
+  outputs/runs/no_masking/vis/match_010500.jpg
+  outputs/runs/no_masking/vis/match_011000.jpg
+  outputs/runs/no_masking/vis/match_011500.jpg
+  outputs/runs/no_masking/vis/match_012000.jpg
+  outputs/runs/no_masking/vis/match_012500.jpg
+  outputs/runs/no_masking/vis/match_013000.jpg
+  outputs/runs/no_masking/vis/match_013500.jpg
+  outputs/runs/no_masking/vis/match_014000.jpg
+  outputs/runs/no_masking/vis/match_014500.jpg
+  outputs/runs/no_masking/vis/match_015000.jpg
+  outputs/runs/no_masking/vis/match_015500.jpg
+  outputs/runs/no_masking/vis/match_016000.jpg
+  outputs/runs/no_masking/vis/match_016500.jpg
+  outputs/runs/no_masking/vis/match_017000.jpg
+  outputs/runs/no_masking/vis/match_017500.jpg
+  outputs/runs/no_masking/vis/match_018000.jpg
+  outputs/runs/no_masking/vis/match_018500.jpg
+  outputs/runs/no_masking/vis/match_019000.jpg
+  outputs/runs/no_masking/vis/match_019500.jpg
+  outputs/runs/no_masking/vis/match_020000.jpg
+  outputs/runs/no_masking/vis/match_020500.jpg
+  outputs/runs/no_masking/vis/match_021000.jpg
+  outputs/runs/no_masking/vis/match_021500.jpg
+  outputs/runs/no_masking/vis/match_022000.jpg
+  outputs/runs/no_masking/vis/match_022500.jpg
+  outputs/runs/no_masking/vis/match_023000.jpg
+  outputs/runs/no_masking/vis/match_023500.jpg
+  outputs/runs/no_masking/vis/match_024000.jpg
+  outputs/runs/no_masking/vis/match_024500.jpg
+  outputs/runs/no_masking/vis/match_025000.jpg
+  outputs/runs/no_masking/vis/match_025500.jpg
+  outputs/runs/no_masking/vis/match_026000.jpg
+  outputs/runs/no_masking/vis/match_026500.jpg
+  outputs/runs/no_masking/vis/match_027000.jpg
+  outputs/runs/no_masking/vis/match_027500.jpg
+  outputs/runs/no_masking/vis/match_028000.jpg
+  outputs/runs/no_masking/vis/match_028500.jpg
+  outputs/runs/no_masking/vis/match_029000.jpg
+  outputs/runs/no_masking/vis/match_029500.jpg
+  outputs/runs/no_masking/vis/match_030000.jpg
+  outputs/runs/no_masking/vis/match_030500.jpg
+  outputs/runs/no_masking/vis/match_031000.jpg
+  outputs/runs/no_masking/vis/match_031500.jpg
+  outputs/runs/no_masking/vis/match_032000.jpg
+  outputs/runs/no_masking/vis/match_032500.jpg
+  outputs/runs/no_masking/vis/match_033000.jpg
+  outputs/runs/no_masking/vis/match_033500.jpg
+  outputs/runs/no_masking/vis/match_034000.jpg
+  outputs/runs/no_masking/vis/match_034500.jpg
+  outputs/runs/no_masking/vis/match_035000.jpg
+  outputs/runs/no_masking/vis/match_035500.jpg
+  outputs/runs/no_masking/vis/match_036000.jpg
+  outputs/runs/no_masking/vis/match_036500.jpg
+  outputs/runs/no_masking/vis/match_037000.jpg
+  outputs/runs/no_masking/vis/match_037500.jpg
+  outputs/runs/no_masking/vis/match_038000.jpg
+  outputs/runs/no_masking/vis/match_038500.jpg
+  outputs/runs/no_masking/vis/match_039000.jpg
+  outputs/runs/no_masking/vis/match_039500.jpg
+  outputs/runs/no_masking/vis/match_040000.jpg
+  outputs/runs/no_masking/vis/match_040500.jpg
+  outputs/runs/no_masking/vis/match_041000.jpg
+  outputs/runs/no_masking/vis/match_041500.jpg
+  outputs/runs/no_masking/vis/match_042000.jpg
+  outputs/runs/no_masking/vis/match_042500.jpg
+  outputs/runs/no_masking/vis/match_043000.jpg
+  outputs/runs/no_masking/vis/match_043500.jpg
+  outputs/runs/no_masking/vis/match_044000.jpg
+  outputs/runs/no_masking/vis/match_044500.jpg
+  outputs/runs/no_masking/vis/match_045000.jpg
+  outputs/runs/no_masking/vis/match_045500.jpg
+  outputs/runs/no_masking/vis/match_046000.jpg
+  outputs/runs/no_masking/vis/match_046500.jpg
+  outputs/runs/no_masking/vis/match_047000.jpg
+  outputs/runs/no_masking/vis/match_047500.jpg
+  outputs/runs/no_masking/vis/match_048000.jpg
+  outputs/runs/no_masking/vis/match_048500.jpg
+  outputs/runs/no_masking/vis/match_049000.jpg
+  outputs/runs/no_masking/vis/match_049500.jpg
+  outputs/runs/no_masking/vis/match_050000.jpg
+  outputs/runs/no_masking/vis/match_050500.jpg
+  outputs/runs/no_masking/vis/match_051000.jpg
+  outputs/runs/no_masking/vis/match_051500.jpg
+  outputs/runs/no_masking/vis/match_052000.jpg
+  outputs/runs/no_masking/vis/match_052500.jpg
+  outputs/runs/no_masking/vis/match_053000.jpg
+  outputs/runs/no_masking/vis/match_053500.jpg
+  outputs/runs/no_masking/vis/match_054000.jpg
+  outputs/runs/no_masking/vis/match_054500.jpg
+  outputs/runs/no_masking/vis/match_055000.jpg
+  outputs/runs/no_masking/vis/match_055500.jpg
+  outputs/runs/no_masking/vis/match_056000.jpg
+  outputs/runs/no_masking/vis/match_056500.jpg
+  outputs/runs/no_masking/vis/match_057000.jpg
+  outputs/runs/no_masking/vis/match_057500.jpg
+  outputs/runs/no_masking/vis/match_058000.jpg
+  outputs/runs/no_masking/vis/match_058500.jpg
+  outputs/runs/no_masking/vis/match_059000.jpg
+  outputs/runs/no_masking/vis/match_059500.jpg
+  outputs/runs/no_masking/vis/match_060000.jpg
+
+=== ANY LOG/STDOUT FILES ===
+
+=== GPU ===
+name, memory.total [MiB]
+NVIDIA GeForce RTX 3090, 24576 MiB
